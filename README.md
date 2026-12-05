@@ -26,4 +26,12 @@ The standard is in [`docs/DESIGN.md`](docs/DESIGN.md) (look and motion) and [`do
 
 ## Known gap
 
-The Sign in dialog explains that Grove currently saves progress in this browser. Once the account service is deployed at `/api/account`, set `data-accounts="enabled"` on the `<html>` element to enable the account forms and sync.
+## Account deployment
+
+Grove’s optional accounts run on the Node.js function at `/api/account`. The static site still works with the simple HTTP server. The sign-in dialog falls back to guest mode when the service is unavailable.
+
+1. Connect a PostgreSQL database to Grove’s Vercel project. Set a server-side `GROVE_DATABASE_URL` (or use the integration’s `DATABASE_URL`) with TLS enabled. Use a separate database or branch for previews.
+2. Set `GROVE_ACCOUNT_RATE_SECRET` in Vercel for the same environments. Use a random value of at least 32 characters. You can generate one with `openssl rand -hex 32`. Keep both values out of Git.
+3. Run `npm ci` and `npm run accounts:migrate` with the connection string in your environment. The migration is safe to rerun. Deploy and check that `GET /api/account` returns `{"user":null}` in a fresh browser.
+
+Run `npm test` to test the account lifecycle on an isolated PostgreSQL runtime without production credentials. Sign-up uses a username and password, with a one-time recovery code displayed on screen. Signed-in users can sync their saved readings, notebook, reflections, reading settings and curriculum work. Guest import adds missing records and leaves existing account records intact.

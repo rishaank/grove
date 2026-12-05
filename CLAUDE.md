@@ -27,5 +27,5 @@ Hash routes are shared links; keep them stable. `#home` (or no hash) is Home and
 - After changing CSS or JS, bump the `?v=grove-N` query on every asset in `index.html` so returning visitors get the new files.
 - Check every route at 1440px and 390px for console errors and horizontal scrolling before pushing.
 - `semantic-v1/passages.bin.gz` is stored as two parts (`.0`, `.1`) so no file is over about 7MB; `semantic-search.mjs` joins them. Pushes of more than about 10MB at once tend to fail from this network, so split very large changes.
-- The Sign in dialog runs in browser-only mode until `/api/account` is deployed and `data-accounts="enabled"` is set on `<html>`.
+- Account routes use the Vercel function at `/api/account` and PostgreSQL. See README for provisioning and migration.
 - Commit as Rishaan Kotian <rishaan.kotian@gmail.com>, with no Claude attribution.

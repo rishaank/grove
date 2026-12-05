@@ -14,7 +14,7 @@ const curriculum = (() => {
     return [...curriculumPlan.foundations, ...path.modules].flatMap(id => modules.get(id).lessons).concat(path.capstone);
   }
 
-  function makeProgress(storage) {
+  function makeProgress(storage, onSave) {
     const pending = new Map();
     const key = (id, field) => prefix + id + ':' + field;
 
@@ -30,11 +30,12 @@ const curriculum = (() => {
       try {
         storage.setItem(name, JSON.stringify(value));
         pending.delete(name);
-        return true;
       } catch {
         pending.set(name, value);
         return false;
       }
+      onSave?.();
+      return true;
     }
 
     function evidence(lesson) {

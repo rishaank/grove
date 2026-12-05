@@ -3,7 +3,7 @@
 const curriculumView = (() => {
   let storage;
   try { storage = window.localStorage; } catch { /* Practice remains available. */ }
-  const progress = curriculum.makeProgress(storage);
+  const progress = curriculum.makeProgress(storage, accounts.capture);
   const label = ability => ability[0].toUpperCase() + ability.slice(1);
   const pathHref = id => '#curriculum/path/' + id;
   function lessonHref(id, path, origin) {
